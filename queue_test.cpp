@@ -49,9 +49,17 @@ int main(int argc, char** argv) {
     spscQueue<std::uint64_t, 64> sq64;
     spscQueue<std::uint64_t, 1024> sq1k;
     spscQueue<std::uint64_t, 65536> sq64k;
+    spscQueuePadded<std::uint64_t, 1024> pq1k;
+    spscQueuePadded<std::uint64_t, 65536> pq64k;
+    spscQueueFast<std::uint64_t, 1024> fq1k;
+    spscQueueFast<std::uint64_t, 65536> fq64k;
     const bool ok = bench("mutex 1024", mq, n) &&
                          bench("spsc 64", sq64, n) &&
                          bench("spsc 1k", sq1k, n) &&
-                         bench("spsc 64k", sq64k, n);
+                         bench("padded 1k", pq1k, n) &&
+                         bench("fast 1k", fq1k, n) &&
+                         bench("spsc 64k", sq64k, n) &&
+                         bench("padded 64k", pq64k, n) &&
+                         bench("fast 64k", fq64k, n);
     return ok ? 0 : 1 ;
 }
