@@ -16,3 +16,6 @@ add_executable(Ashllsys main.cpp)
 
 add_executable(queue_test queue_test.cpp)
 target_link_libraries(queue_test PRIVATE Threads::Threads)
+
+add_executable(latency_test latency_test.cpp)
+target_link_libraries(latency_test PRIVATE Threads::Threads)
